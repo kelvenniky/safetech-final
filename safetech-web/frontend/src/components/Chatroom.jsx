@@ -99,6 +99,8 @@ const Chatroom = ({ activeUser, setLastMessage }) => {
     }
   };
 
+  
+
   const formatDate = (timestamp) => {
     const messageDate = new Date(timestamp);
     const today = new Date();
@@ -131,9 +133,18 @@ const Chatroom = ({ activeUser, setLastMessage }) => {
         <div className="flex flex-col h-full">
           <div className="mt-4 flex justify-between items-center px-6 border-b pb-3 pl-3">
             <div className="flex items-center gap-2">
-              <div className="border-gray-500 py-4 px-6 bg-gray-300 border rounded-xl">
+              {
+                     activeUser?.image ? (
+                            <img src={activeUser?.image} alt=""  className="w-16 h-16 rounded-full border-red-500 border-2 shadow-md"  />
+                        ):(
+                           <div className="border-gray-500 py-4 px-6 bg-gray-300 border rounded-xl">
+
+                
                 <p>{activeUser?.name.charAt(0).toUpperCase()}</p>
               </div>
+                        )
+              }
+             
               <div>
                 <p className="text-md font-bold capitalize">
                   {activeUser.name}

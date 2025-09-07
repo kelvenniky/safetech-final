@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
@@ -12,6 +12,7 @@ import { router } from 'expo-router';
 interface UserData {
   name: string;
   email:string;
+  image:string
 }
 
 const Account = () => {
@@ -49,7 +50,14 @@ useEffect(() => {
     <SafeAreaView className="bg-white h-full ">
         <View style={{marginTop:20,marginLeft:10, alignItems:'center',flexDirection:"row" }}>
                 <TouchableOpacity onPress={()=>router.push('/AddImage')} style={{ position: 'relative', alignItems: 'center',marginLeft:120  }}>
-                <MaterialIcons name="account-circle" size={130} color="#d9d9d9" />
+                  {
+                    userData?.image ? (
+                      <Image source={{ uri: userData?.image }} className='w-36 h-36 rounded-full' />
+                    ):(
+                      <MaterialIcons name="account-circle" size={130} color="#d9d9d9" />
+
+                    )
+                  }
                 <View style={{
                     position: 'absolute',
                     bottom: 10,

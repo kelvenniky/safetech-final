@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,7 +14,7 @@ import API_BASE_URL from '@/common/ApiUrl';
 
 interface UserData {
   name: string;
- 
+  image:string
 }
 
 const Profile = () => {
@@ -52,9 +52,16 @@ const Profile = () => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "white" }}>
-      <View style={{ marginTop: 20, alignItems: 'center' }}>
-        <MaterialIcons name="account-circle" size={150} color="#d9d9d9" />
-      </View>
+      <TouchableOpacity onPress={()=>router.push('/(admin)/AddImage')} style={{ marginTop: 20, alignItems: 'center' }}>
+          {
+                    userData?.image ? (
+                      <Image source={{ uri: userData?.image }} className='w-36 h-36 rounded-full border-4 border-red-400' />
+                    ):(
+                      <MaterialIcons name="account-circle" size={130} color="#d9d9d9" />
+
+                    )
+                  }
+      </TouchableOpacity>
 
       <View style={{ marginTop: 10, marginLeft: 30 }}>
         <Text style={{ fontSize: 20, fontWeight: '600' }}>Settings</Text>

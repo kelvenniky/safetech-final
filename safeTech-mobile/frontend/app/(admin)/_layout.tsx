@@ -15,6 +15,8 @@ const Layout = () => {
         <Stack.Screen name="MedicsOnline" options={{ headerShown: false}} />
         <Stack.Screen name="AllEmergencies" options={{ headerShown: false}} />\
         <Stack.Screen name="AdminProfile" options={{ headerShown: false }} />
+                <Stack.Screen name="AddImage" options={{ headerShown: false }} />
+
 
 
 

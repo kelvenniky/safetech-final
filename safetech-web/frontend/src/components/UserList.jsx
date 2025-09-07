@@ -45,6 +45,7 @@ const UserList = ({ setActiveUser, activeUser }) => {
         const response = await fetch(SummaryApi.MessageCount.url);
         const dataResponse = await response.json();
         setMessageCount(dataResponse?.data || []);
+
       } catch (error) {
         console.error("Error fetching message counts:", error);
       }
@@ -52,6 +53,9 @@ const UserList = ({ setActiveUser, activeUser }) => {
 
     fetchMessageCount();
   }, []);
+
+
+  
 
   // Fetch last messages
   useEffect(() => {
@@ -116,6 +120,9 @@ const UserList = ({ setActiveUser, activeUser }) => {
     user.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  // Calculate total unread count
+
+
   return (
     <div className="w-1/2 h-screen overflow-scroll pt-4 border-r">
       <div className="border-b w-full flex justify-center border-gray-300 pb-3 px-10">
@@ -155,14 +162,23 @@ const UserList = ({ setActiveUser, activeUser }) => {
               >
                 <div className="flex w-full px-4 justify-between">
                   <div className="flex gap-4">
-                    <div
+                
+                      {
+                        user.image ? (
+                            <img src={user?.image} alt=""  className="w-16 h-16 rounded-full border-red-500 border-2 shadow-md"  />
+                        ):(
+                              <div
                       style={{ backgroundColor: user.color }}
-                      className="py-4 px-6 rounded-xl"
+                      className="py-4 px-6 rounded-full"
                     >
-                      <p className="text-md font-bold capitalize text-white">
+                           <p className="text-md font-bold capitalize text-white">
                         {user?.name.charAt(0).toUpperCase()}
                       </p>
-                    </div>
+                          </div>
+                        )
+                      }
+                     
+                
 
                     <div>
                       <p className="text-md font-bold capitalize">{user.name}</p>

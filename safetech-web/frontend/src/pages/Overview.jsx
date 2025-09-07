@@ -15,21 +15,25 @@ import MyBarChart from "../components/Charts";
 import moment from "moment";
 import MyComponent from "../components/Charts";
 import { StoreContext } from "../context/StoreContext";
-import { MdDataSaverOff, MdOutlineNetworkWifi3Bar } from "react-icons/md";
+import { MdDataSaverOff, MdOutlineHistory, MdOutlineNetworkWifi3Bar } from "react-icons/md";
 import Header from "../components/Header";
 import { TextGenerateEffect } from "../components/ui/TextGenerateEffect";
 import { AnimatedTooltip } from "../components/ui/AnimatedToolTip";
 import { BackgroundGradient } from "../components/ui/BackgroundGradient"
+import { useMessageCount } from "../context/MessageCountContext";
 
 
 
-const Overview = () => {
+const Overview = ({}) => {
   const [date, setDate] = useState(new Date());
   const [medics, setMedics] = useState([]);
   const [allEmergencies, setAllEmergencies] = useState([]);
   const [allUsers, setAllUsers] = useState([]);
   const [filteredUsers, setFilteredUsers] = useState([]);
   const { userDetails } = useContext(StoreContext);
+  const [pointers, setPointers] = useState('')
+    const { totalUnreadCount,  } = useMessageCount(); // Access the context
+
 
 
 
@@ -47,6 +51,7 @@ const Overview = () => {
     const response = await fetch(SummaryApi.AllMedics.url);
     const dataResponse = await response.json();
     setMedics(dataResponse?.data || []);
+
   };
 
   useEffect(() => {
@@ -87,6 +92,42 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
 
   const users = allUsers.filter((user) => user.userType === "user");
   const TotalUsers = users.length;
+
+
+  const GetPointers = async () => {
+    try {
+      const response = await fetch(SummaryApi.GetPointer.url);
+      const dataResponse = await response.json();
+      setPointers(dataResponse?.data || []);
+      console.log('Pointers fetched:', dataResponse?.data);
+    } catch (error) {
+      console.error("Error fetching pointers:", error);
+      toast.error("An error occurred while fetching pointers.");
+    }
+  };
+
+  useEffect(() => {
+    GetPointers();
+  }, []);
+  const TotalPointers = pointers.length;
+
+   const AllUnread = async () => {
+    try {
+      const response = await fetch(SummaryApi.GetAllUnread.url);
+      const dataResponse = await response.json();
+      setPointers(dataResponse?.data || []);
+      console.log('ALL Unread:', dataResponse?.data);
+    } catch (error) {
+      console.error("Error fetching all unread:", error);
+      toast.error("An error occurred while fetching all unread.");
+    }
+  };
+
+  useEffect(() => {
+    AllUnread();
+  }, []);
+
+
 
   const people = [
   {
@@ -144,41 +185,41 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
           className="bg-white w-1/4 min-h-16 px-2 flex items-center justify-between  shadow-lg shadow-slate-400 rounded-md border-r-4 border-red-600 cursor-pointer hover:transition-all hover:scale-105  "
           onClick={handleNavigateToEmergency}
         >
-          <p className="pl-4 pt-4 text-md text-gray-500">Emergency</p>
+          <p className="pl-4 pt-4 text-md text-gray-500">Requests</p>
           <div className="mt-4 pl-4 flex  ">
           
             <p className="text-lg font-bold">{TotalEmerg}</p>
           </div>
         </div>
-        <div className="bg-white w-1/4 min-h-16 flex items-center justify-between px-2 shadow-lg shadow-slate-400 rounded-md border-r-4 border-red-600 cursor-pointer hover:transition-all hover:scale-105 ">
-          <p className="pl-4 pt-4 text-md text-gray-500">Call Logs</p>
-          <div className="mt-4 pl-4 flex  ">
-          
-            <p className="text-lg font-bold">19</p>
-          </div>
-        </div>
-        <div
-          className="bg-white w-1/4  min-h-16 flex items-center justify-between px-2 shadow-lg shadow-slate-400 rounded-md border-r-4 border-red-600 cursor-pointer hover:transition-all hover:scale-105 "
-          onClick={handleNavigateToAllUsers}
-        >
-          <p className="pl-4 pt-4 text-md text-gray-500">All Users</p>
+        <div  onClick={handleNavigateToAllUsers} className="bg-white w-1/4 min-h-16 flex items-center justify-between px-2 shadow-lg shadow-slate-400 rounded-md border-r-4 border-red-600 cursor-pointer hover:transition-all hover:scale-105 ">
+          <p className="pl-4 pt-4 text-md text-gray-500"> Users</p>
           <div className="mt-4 pl-4 flex  ">
           
             <p className="text-lg font-bold">{TotalUsers}</p>
           </div>
         </div>
-        <div className="bg-white w-1/4 min-h-16  flex items-center justify-between px-2 shadow-lg shadow-slate-400 rounded-md border-r-4 border-red-600 cursor-pointer hover:transition-all hover:scale-105 ">
-          <p className="pl-4 pt-4 text-md text-gray-500">All Conversations</p>
+        <div
+          className="bg-white w-1/4  min-h-16 flex items-center justify-between px-2 shadow-lg shadow-slate-400 rounded-md border-r-4 border-red-600 cursor-pointer hover:transition-all hover:scale-105 "
+         onClick={()=>navigate('/pointers')}
+        >
+          <p className="pl-4 pt-4 text-md text-gray-500">Pointers</p>
+          <div className="mt-4 pl-4 flex  ">
+          <p className="text-lg font-bold">{TotalPointers}</p>
+            <p className="text-lg font-bold"></p>
+          </div>
+        </div>
+        <div onClick={()=>navigate('/messages')} className="bg-white w-1/4 min-h-16  flex items-center justify-between px-2 shadow-lg shadow-slate-400 rounded-md border-r-4 border-red-600 cursor-pointer hover:transition-all hover:scale-105 ">
+          <p className="pl-4 pt-4 text-md text-gray-500">Chats</p>
           <div className="mt-4 pl-4 flex  ">
           
-            <p className="text-lg font-bold">19</p>
+            <p className="bg-red-400 bg-gradient-to-r from-red-500 to-gray-200 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out py-2 px-2 text-xs rounded-full font-semibold">{totalUnreadCount}</p>
           </div>
         </div>
       </div>
     <div className="flex items-center justify-center mt-4 gap-6">
       <div className=""><p className="text-red-500 font-bold text-xl">Security Staff Online</p></div>
        <div className="flex flex-row  ">
-      <AnimatedTooltip items={people} />
+      <AnimatedTooltip items={medics} />
     </div>
     </div>
 
@@ -186,7 +227,7 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
         <BackgroundGradient className=" w-full h-full  rounded-[22px] max-w-md p-4  bg-white ">
                   <div className=" bg-white  gap-2 grid  rounded-lg  ">
 
-        <p>Recent Emergencies</p>
+        <p>Recent Requests</p>
           {allEmergencies
             .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
             .slice(0, 6)
@@ -194,7 +235,7 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
               return (
                 <div
                   key={emerg._id}
-                  className=" gap-2 border    px-4   py-2 rounded-lg border-green-400"
+                  className=" gap-2 border    px-4   py-2 rounded-lg border-red-400"
                 >
                   <div className="flex justify-between items-center">
                     <p className="text-sm">{emerg.userName}</p>
@@ -217,35 +258,50 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
       </BackgroundGradient>
        <BackgroundGradient className=" w-full h-full  rounded-[22px] max-w-md p-4  bg-white ">
         
-                  <div className=" bg-white  gap-2 grid  rounded-lg  ">
-
-        <p>Recent Emergencies</p>
-          {allEmergencies
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-            .slice(0, 6)
-            .map((emerg) => {
-              return (
-                <div
-                  key={emerg._id}
-                  className=" gap-2 border    px-4   py-2 rounded-lg border-green-400"
-                >
-                  <div className="flex justify-between items-center">
+                      <div className=" bg-white h-80 p-4 gap-2 rounded-lg ">
+          <p>Live Requests</p>
+          {liveEmergencies.length > 0 ? (
+            liveEmergencies.slice(0, 3).map((emerg) => (
+              <Link
+                to={`/emergency/${emerg._id}`}
+                key={emerg._id}
+              >
+                <div className="gap-2 border mt-10 px-4 py-2 rounded-lg border-red-400 animate-bounce"
+>
+                  <div className="flex justify-between ">
+                <div>
                     <p className="text-sm">{emerg.userName}</p>
-                    <p className="line-clamp-1 text-ellipsis text-xs animate-pulse  capitalize text-red-500">
-                      {emerg.status}
-                    </p>
-                    <p className="font-bold text-red-600 text-xs">
-                      {moment(emerg?.createdAt).fromNow()}
-                    </p>
-                  </div>
+                    <p className="text-sm">{emerg?.userEmail}</p>
+                </div>
 
-                  <p className="line-clamp-1 text-ellipsis text-xs">
-                    {emerg.address}
+                  <p className="font-bold text-red-600 text-xs">
+                   <div className="flex ">
+                         <span className="ml-2 text-gray-700 text-xs">
+                           {new Date(emerg.createdAt).toLocaleString("en-US", {
+                             month: "long",
+                             day: "numeric",
+                             hour: "2-digit",
+                             minute: "2-digit",
+                           })}
+                           </span>
+                   </div>
                   </p>
                 </div>
-              );
-            })}
-                            </div>
+                <p className="line-clamp-1 text-ellipsis text-xs">
+                  {emerg.address}
+                </p>
+                  <p className="line-clamp-1 text-ellipsis text-xs">
+                 Status: {emerg.status}
+                </p>
+                </div>
+              </Link>
+            ))
+          ) : (
+            <p className="p-4 text-red-500 text-center">
+              No live emergencies yet
+            </p>
+          )}
+        </div>
 
       </BackgroundGradient>
       <BackgroundGradient className=" w-full h-full  rounded-[22px] max-w-md p-4  bg-white ">
@@ -255,17 +311,14 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
               return (
                 <div
                   key={medic._id}
-                  className=" gap-2 border  flex items-center  justify-between px-4   py-3 rounded-lg border-green-400"
+                  className=" gap-2 border  flex items-center  justify-between px-4   py-3 rounded-lg border-red-400"
                 >
                   <div className="flex items-center ">
                     <p>{medic.name} - </p>
                     <p className="text-sm"> {medic.contact || "none"} / </p>
                     <p className="text-sm"> {medic.email}</p>
                   </div>
-                  <IoChatbubbleEllipsesSharp
-                    className="text-red-600"
-                    size={25}
-                  />
+                
                 </div>
               );
             })}
@@ -274,9 +327,9 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
         <div className="p-4  bg-white  rounded-lg border-none">
           <div className="flex items-center justify-between mt-4">
             <div>
-              <p>All Emergencies</p>
+              <p>All Requests</p>
               <p className="text-sm text-gray-500">
-                Total number of emergencies recieved all time
+                Total requests recieved all time
               </p>
             </div>
             <p className=" border-2 border-red-500 rounded-full  px-4 py-2">
@@ -287,7 +340,7 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
             <div>
               <p>All Users</p>
               <p className="text-sm text-gray-500">
-                Total number of users excluding medics{" "}
+                Total number of users 
               </p>
             </div>
             <p className=" border-2 border-yellow-500 rounded-full px-4 py-2">
@@ -300,143 +353,6 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
 
       </BackgroundGradient>
       </div>
-{/*       
-      <div className="mt-5 w-full flex justify-between gap-2 ">
-        <div className="w-1/3 bg-white p-4 gap-2 grid shadow-lg rounded-lg  shadow-slate-400">
-          <p>Recent Emergencies</p>
-          {allEmergencies
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-            .slice(0, 3)
-            .map((emerg) => {
-              return (
-                <div
-                  key={emerg._id}
-                  className=" gap-2 border    px-4   py-2 rounded-lg border-green-400"
-                >
-                  <div className="flex justify-between items-center">
-                    <p className="text-sm">{emerg.userName}</p>
-                    <p className="line-clamp-1 text-ellipsis text-xs animate-pulse  capitalize text-red-500">
-                      {emerg.status}
-                    </p>
-                    <p className="font-bold text-red-600 text-xs">
-                      {moment(emerg?.createdAt).fromNow()}
-                    </p>
-                  </div>
-
-                  <p className="line-clamp-1 text-ellipsis text-xs">
-                    {emerg.address}
-                  </p>
-                </div>
-              );
-            })}
-        </div>
-        <div className="w-1/3 bg-white p-4 gap-2 shadow-lg rounded-lg  shadow-slate-400">
-          <p>Live Emergencies</p>
-          {liveEmergencies.length > 0 ? (
-            liveEmergencies.slice(0, 3).map((emerg) => (
-              <Link
-                to={`/emergency/${emerg._id}`}
-                key={emerg._id}
-              >
-                <div                 className="gap-2 border mt-2 px-4 py-2 rounded-lg border-green-400"
->
-                  <div className="flex justify-between items-center">
-                  <p className="text-sm">{emerg.userName}</p>
-                  <p className="font-bold text-red-600 text-xs">
-                    {moment(emerg?.createdAt).fromNow()}
-                  </p>
-                </div>
-                <p className="line-clamp-1 text-ellipsis text-xs">
-                  {emerg.address}
-                </p>
-                </div>
-              </Link>
-            ))
-          ) : (
-            <p className="p-4 text-red-500 text-center">
-              No live emergencies yet
-            </p>
-          )}
-        </div>
-        <div className="w-1/3 bg-white p-4 gap-2 grid   rounded-lg shadow-slate-400 shadow-lg ">
-          <p>All Medics</p>
-          <div className="grid gap-2 ">
-            {medics.map((medic) => {
-              return (
-                <div
-                  key={medic._id}
-                  className=" gap-2 border  flex items-center  justify-between px-4   py-3 rounded-lg border-green-400"
-                >
-                  <div className="flex items-center ">
-                    <p>{medic.name} - </p>
-                    <p className="text-sm"> {medic.contact || "none"} / </p>
-                    <p className="text-sm"> {medic.email}</p>
-                  </div>
-                  <IoChatbubbleEllipsesSharp
-                    className="text-red-600"
-                    size={25}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-      <div className="mt-5 w-full flex justify-between  ">
-        <div className="bg-white p-2  rounded-lg shadow-slate-400 shadow-lg ">
-          <p className="text-sm text-center">All Emergency Distribution</p>
-          <MyComponent />
-        </div>
-        <Calendar className="shadow-lg rounded-lg bg-white border-none shadow-slate-400 react-calendar__tile react-calendar  " />
-
-        <div className="p-4 w-1/3 bg-white shadow-lg rounded-lg border-none shadow-slate-400">
-          <p>Statistics</p>
-          <div className="flex items-center justify-between mt-4">
-            <div>
-              <p>All Emergencies</p>
-              <p className="text-sm text-gray-500">
-                Total number of emergencies recieved all time
-              </p>
-            </div>
-            <p className=" border-2 border-red-500 rounded-full  px-4 py-2">
-              {TotalEmerg}
-            </p>
-          </div>
-          <div className="flex items-center justify-between mt-4">
-            <div>
-              <p>All Users</p>
-              <p className="text-sm text-gray-500">
-                Total number of users excluding medics{" "}
-              </p>
-            </div>
-            <p className=" border-2 border-yellow-500 rounded-full px-4 py-2">
-              {TotalUsers}
-            </p>
-          </div>
-          <div className="flex items-center justify-between mt-4">
-            <div>
-              <p>All Paramedics</p>
-              <p className="text-sm text-gray-500">
-                Total number of Paramedics{" "}
-              </p>
-            </div>
-            <p className=" border-2 border-green-500 rounded-full px-4 py-2">
-              {TotalMedics}
-            </p>
-          </div>
-          <div className="flex items-center justify-between mt-4">
-            <div>
-              <p>All Calls</p>
-              <p className="text-sm text-gray-500">
-                All of the calls you have recieved{" "}
-              </p>
-            </div>
-            <p className=" border-2 border-blue-500 rounded-full px-4 py-2">
-              70
-            </p>
-          </div>
-        </div>
-      </div> */}
 
     </div>
   </div>

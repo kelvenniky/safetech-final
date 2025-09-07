@@ -15,6 +15,11 @@ import AllMedics from '../controller/AllMedics.js';
 import getEmergency from '../controller/getEmergency.js';
 import CountUnreadMessagesForAllUsers from '../controller/MessageCount.js';
 import GetLastMessageForAllUsers from '../controller/getLastMessage.js';
+import MapPointer from '../controller/MapPointer.js';
+import GetPointers from '../controller/GetPointers.js';
+import UpdatePointer from '../controller/UpdatePointer.js';
+import DeletePointer from '../controller/DeletePointer.js';
+
 
 const router = express.Router();
 
@@ -47,6 +52,20 @@ router.get("/getLiveEmergency/:id",getEmergency); // Pass the controller functio
 router.get("/messageCount",authToken,CountUnreadMessagesForAllUsers); // Pass the controller function
 //get last message
 router.get("/lastMessage",GetLastMessageForAllUsers); // Pass the controller function
+
+//mark as raead
+router.post("/addPointer",authToken, MapPointer ); // Pass the controller function
+
+//get pointers
+router.get("/getPointers",GetPointers); // Pass the controller function
+router.put("/editPointer/:id",UpdatePointer); // Pass the controller function
+router.delete("/deletePointer/:id",DeletePointer); // Pass the controller function
+
+//allUnread
+router.get('/allUnread',CountUnreadMessagesForAllUsers)
+
+
+
 
 
 

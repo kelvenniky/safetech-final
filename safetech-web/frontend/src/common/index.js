@@ -65,6 +65,36 @@ const SummaryApi = {
     url: `${backendDomain}/api/lastMessage`,
     method: "get",
   },
+   MarkRead: {
+    url: `${backendDomain}/api/markAsread`,
+    method: "post",
+  },
+    AddPointer: {
+    url: `${backendDomain}/api/addPointer`,
+    method: "post",
+  },
+    GetPointer: {
+    url: `${backendDomain}/api/getPointers`,
+        method: "get",
+
+  },
+    EditPointer: {
+    url: `${backendDomain}/api/editPointer`,
+        method: "post",
+
+  },
+  DeletePointer: {
+    url: `${backendDomain}/api/deletePointer`,
+        method: "delete",
+
+  },
+
+    GetAllUnread: {
+    url: `${backendDomain}/api/allUnread`,
+        method: "get",
+
+  },
+
 };
 
 

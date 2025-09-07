@@ -14,6 +14,7 @@ import Maps from '../pages/Maps';
 import GetUserDetails from '../pages/GetUserDetails';
 import Reports from '../pages/Reports';
 import EmergencyDetails from '../pages/EmergencyDetails';
+import Pointers from '../pages/Pointers';
 
 const router = createBrowserRouter([
     {
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
                 {
                     path: "maps",
                     element:<Maps/>
+                },
+                  {
+                    path: "pointers",
+                    element:<Pointers/>
                 },
               
             

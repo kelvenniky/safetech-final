@@ -36,11 +36,11 @@ export const AnimatedTooltip = ({
       {items.map((item, idx) => (
         <div
           className="group relative -mr-4"
-          key={item.name}
-          onMouseEnter={() => setHoveredIndex(item.id)}
+          key={item._id}
+          onMouseEnter={() => setHoveredIndex(item._id)}
           onMouseLeave={() => setHoveredIndex(null)}>
           <AnimatePresence>
-            {hoveredIndex === item.id && (
+            {hoveredIndex === item._id && (
               <motion.div
                 initial={{ opacity: 0, y: 20, scale: 0.6 }}
                 animate={{
@@ -67,17 +67,24 @@ export const AnimatedTooltip = ({
                 <div className="relative z-30 text-base font-bold text-white">
                   {item.name}
                 </div>
-                <div className="text-xs text-white">{item.designation}</div>
+                <div className="text-xs text-white">{item.email}</div>
               </motion.div>
             )}
           </AnimatePresence>
-          <img
-            onMouseMove={handleMouseMove}
-            height={100}
-            width={100}
-            src={item.image}
-            alt={item.name}
-            className="relative !m-0 h-14 w-14 rounded-full border-2 border-white object-cover object-top !p-0 transition duration-500 group-hover:z-30 group-hover:scale-105" />
+            {item.image ? (
+    <img
+      onMouseMove={handleMouseMove}
+      height={100}
+      width={100}
+      src={item.image}
+      alt={item.name}
+      className="relative !m-0 h-14 w-14 rounded-full border-2 border-red-500 object-cover object-top !p-0 transition duration-500 group-hover:z-30 group-hover:scale-105"
+    />
+  ) : (
+    <div className="relative flex items-center justify-center h-14 w-14 rounded-full border-2 border-red-500 text-white bg-gray-400">
+      {item.name.charAt(0)}
+    </div>
+  )}
         </div>
       ))}
     </>

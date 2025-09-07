@@ -1,5 +1,4 @@
 const express = require("express");
-const bodyParser = require("body-parser");
 const passport = require("passport");
 const mongoose = require("mongoose");
 const localStrategy = require("passport-local").Strategy;
@@ -9,14 +8,11 @@ const { ObjectId } = mongoose.Types; // Import ObjectId from mongoose.Types
 const app = express();
 const cors = require("cors");
 app.use(cors());
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(bodyParser.json());
+var bodyParser = require('body-parser');
+app.use(bodyParser.json({limit: "50mb"}));
+app.use(bodyParser.urlencoded({limit: "50mb", extended: true, parameterLimit:50000}));
 app.use(passport.initialize());
-// Set a higher limit for JSON and URL-encoded data
-app.use(bodyParser.json({ limit: '10mb' })); // Adjust the limit as needed
-app.use(bodyParser.urlencoded({ limit: '10mb', extended: true }));
 app.use(express.json());
-
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -155,6 +151,25 @@ const authenticateJWT = (req, res, next) => {
   });
 };
 
+const authenticateJWT1 = (req, res, next) => {
+    const token = req.headers.authorization && req.headers.authorization.split(' ')[1]; // Get token from Authorization header
+    
+    if (!token) {
+        return res.status(401).send({ status: "error", message: "Token is required." });
+    }
+
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
+        if (err) {
+            return res.status(403).send({ status: "error", message: "Invalid token." });
+        }
+        
+        req.userId = decoded.userId;
+        req.userType = decoded.userType; 
+        req.user = decoded; 
+        next();
+    });
+};
+
 
 
 //userdata
@@ -212,6 +227,75 @@ app.post("/markMessagesAsRead", async (req, res) => {
     return res.send({ status: "error", data: error.message });
   }
 });
+
+
+const multer = require('multer');
+const { default: cloudinary } = require("./cloudinary");
+const upload = multer({ limits: { fileSize: 20 * 1024 * 1024 } }); // Limit to 20MB
+
+
+app.post("/addImage", authenticateJWT1, upload.single('image'), async (req, res) => {
+
+  
+    try {
+        // Access the uploaded file through req.file
+     
+const imageFile = req.file;
+
+  if (!imageFile) {
+    return res.status(400).json({ error: " must contain  image" });
+  }   
+
+        // Upload the image to Cloudinary
+        // upload image to Cloudinary if provided
+        let imageUrl ='';
+  if (imageFile) {
+    try {
+      // convert buffer to base64 for cloudinary
+      const base64Image = `data:${imageFile.mimetype};base64,${imageFile.buffer.toString(
+        "base64"
+      )}`;
+
+      const uploadResponse = await cloudinary.uploader.upload(base64Image, {
+        folder: "image-upload",
+        resource_type: "image",
+        transformation: [
+          { width: 800, height: 600, crop: "limit" },
+          { quality: "auto" },
+          { format: "auto" },
+        ],
+      });
+      imageUrl = uploadResponse.secure_url;
+    } catch (uploadError) {
+      console.error("Cloudinary upload error:", uploadError);
+      return res.status(400).json({ error: "Failed to upload image" });
+    }
+  }
+
+        // Decode the token to get the user ID
+        const user = jwt.verify(req.headers.authorization.split(' ')[1], JWT_SECRET); // Ensure you get the token from headers
+        const currentUserId = user.userId;
+
+        // Update the user's image field in the database
+        const updatedUser = await User.findByIdAndUpdate(
+            currentUserId,
+            { image: imageUrl },
+            { new: true }
+        );
+
+        if (!updatedUser) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        res.status(200).json(updatedUser);
+        console.log('User updated:', updatedUser);
+    } catch (error) {
+        console.error("Error updating user image", error);
+        res.status(500).json({ message: error.message });
+    }
+});
+
+
 
 
 

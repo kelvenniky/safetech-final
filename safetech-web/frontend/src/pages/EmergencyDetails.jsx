@@ -79,7 +79,7 @@ const EmergencyDetails = () => {
     <div className="rounded-md bg-white mx-6 my-4 p-4">
       <div className="flex items-center gap-4 mt-4 pb-4 ">
         <FaArrowLeft onClick={handleNavigation} className="text-teal-600" style={{ fontSize: 26 }} />
-        <p className="text-2xl font-semibold text-teal-600">Emergency Details</p>
+        <p className="text-2xl font-semibold text-teal-600">Requests Details</p>
       </div>
       {emergency ? (
         <div className="flex flex-col gap-4">

@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setUserDetails } from '../../store/userslice';
 import { TbUserPlus } from 'react-icons/tb';
 import { TextGenerateEffect } from './ui/TextGenerateEffect';
+import looo from '../assets/looo.png'
 
 
 
@@ -42,7 +43,11 @@ const Header = ({ currentPage }) => {
   return (
     <header className='h-16 w-full border  shadow-md '>
       <div className='h-full bg-red-100   flex items-center  px-4 justify-between'>
-            <TextGenerateEffect duration={2} filter={false} words={words} />;
+              <div className='flex justify-center items-center gap-2 '>
+                              <img src={looo} alt="login icon" className='w-12 h-12' />
+        
+            <TextGenerateEffect duration={2} filter={false} words={words} />
+              </div>
 
       
 
