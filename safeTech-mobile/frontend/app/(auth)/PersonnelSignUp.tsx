@@ -1,4 +1,4 @@
-import { Alert, Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { router } from 'expo-router';
@@ -87,7 +87,8 @@ const PersonnelLogin = () => {
 
   return (
     <SafeAreaView className='flex bg-white h-full'>
-      <TouchableOpacity className="mt-4 mx-7" onPress={() => router.replace("/(auth)/Login")}>
+     <ScrollView>
+       <TouchableOpacity className="mt-4 mx-7" onPress={() => router.replace("/(auth)/Login")}>
           <Ionicons name="chevron-back" size={24} color="grey" />
         </TouchableOpacity>
   
@@ -206,6 +207,7 @@ const PersonnelLogin = () => {
     
   
       </View>
+     </ScrollView>
       
        
   

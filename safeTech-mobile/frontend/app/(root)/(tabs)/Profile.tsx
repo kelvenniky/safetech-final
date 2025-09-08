@@ -44,9 +44,9 @@ const Profile = () => {
         <Text style={{ fontSize: 20, fontWeight: '600' }}>Settings</Text>
       </View>
 
-      <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button} onPress={()=>router.replace('/(root)/Account')}>
-          <MaterialCommunityIcons name="account-circle-outline" size={24} color="black" />
+      <View  style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
+        <TouchableOpacity className='border border-red-200' style={styles.button} onPress={()=>router.replace('/(root)/Account')}>
+          <MaterialCommunityIcons name="account-circle-outline" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>Account</Text>
         </TouchableOpacity>
       </View>
@@ -56,8 +56,8 @@ const Profile = () => {
       </View>
 
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button} >
-          <FontAwesome name="phone" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200' style={styles.button} >
+          <FontAwesome name="phone" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>Contact Us</Text>
         </TouchableOpacity>
       </View>
@@ -70,15 +70,15 @@ const Profile = () => {
       </View>
 
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button}>
-          <Ionicons name="document-text-outline" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200' style={styles.button}>
+          <Ionicons name="document-text-outline" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>Privacy Policy</Text>
         </TouchableOpacity>
       </View>
       
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button}>
-          <MaterialIcons name="medical-information" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200' style={styles.button}>
+          <MaterialIcons name="medical-information" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>About SafeTech</Text>
         </TouchableOpacity>
       </View>

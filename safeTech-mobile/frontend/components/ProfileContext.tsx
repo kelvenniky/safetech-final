@@ -29,7 +29,7 @@ export const ProfileContextProvider: React.FC<ProfileContextProviderProps> = ({
     const trimmedToken = token ? token.trim() : null;
 
     if (!trimmedToken) {
-      console.error("Token is undefined or null");
+      // console.error("Token is undefined or null");
       return;
     }
 

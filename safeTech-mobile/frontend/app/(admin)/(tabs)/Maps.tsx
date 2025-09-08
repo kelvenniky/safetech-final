@@ -102,13 +102,8 @@ const Maps = () => {
             />
             <Text className="font-semibold">Security Posts</Text>
           </View>
-          <TouchableOpacity
-            onPress={toggleShow}
-            className="flex flex-row p-2 rounded-full shadow-sm bg-white gap-2 items-center"
-          >
-            <MaterialCommunityIcons name="dots-grid" size={24} color="black" />
-          </TouchableOpacity>
-          {show && (
+         
+          {/* {show && (
             <TouchableOpacity
               onPress={createPointer}
               className="absolute top-16 flex items-center gap-2 shadow-sm rounded-md flex-row w-44 right-10 bg-white p-2 z-10"
@@ -120,7 +115,7 @@ const Maps = () => {
               />
               <Text className="text-sm font-semibold">Add Pointers</Text>
             </TouchableOpacity>
-          )}
+          )} */}
           <View className="flex flex-row p-2 rounded-full shadow-sm bg-white gap-2 items-center">
             <Image
               source={require("../../../assets/icons/safe.png")}
@@ -131,7 +126,7 @@ const Maps = () => {
         </View>
       </View>
       <MapSummary />
-      <Modal
+      {/* <Modal
         animationType="slide"
         transparent={true}
         visible={showDisplay}
@@ -185,7 +180,7 @@ const Maps = () => {
             </View>
           </View>
         </View>
-      </Modal>
+      </Modal> */}
     </View>
   );
 };

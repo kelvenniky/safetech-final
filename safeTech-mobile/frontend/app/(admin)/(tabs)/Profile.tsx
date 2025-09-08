@@ -68,8 +68,8 @@ const Profile = () => {
       </View>
 
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button} >
-          <MaterialCommunityIcons name="account-circle-outline" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200'  style={styles.button} >
+          <MaterialCommunityIcons name="account-circle-outline" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>{userData?.name || 'Loading'}</Text>
         </TouchableOpacity>
       </View>
@@ -77,8 +77,8 @@ const Profile = () => {
      
 
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button} >
-          <Ionicons name="language" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200'  style={styles.button} >
+          <Ionicons name="language" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>Change Language</Text>
         </TouchableOpacity>
       </View>
@@ -88,8 +88,8 @@ const Profile = () => {
       </View>
 
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button} >
-          <FontAwesome name="phone" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200'  style={styles.button} >
+          <FontAwesome name="phone" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>Contact Us</Text>
         </TouchableOpacity>
       </View>
@@ -99,21 +99,21 @@ const Profile = () => {
       </View>
 
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button}>
-          <Ionicons name="document-text-outline" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200'  style={styles.button}>
+          <Ionicons name="document-text-outline" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>Privacy Policy</Text>
         </TouchableOpacity>
       </View>
       
       <View style={{ flexDirection: 'row', marginLeft: 24, marginTop: 10 }}>
-        <TouchableOpacity style={styles.button}>
-          <MaterialIcons name="medical-information" size={24} color="black" />
+        <TouchableOpacity className='border border-red-200'  style={styles.button}>
+          <MaterialIcons name="medical-information" size={24} color="red" />
           <Text style={{ fontSize: 16 }}>About SafeTech</Text>
         </TouchableOpacity>
       </View>
       
       <View style={{ marginLeft: 30, marginTop: 10 }}>
-        <TouchableOpacity onPress={() => SignOut()}>
+        <TouchableOpacity  onPress={() => SignOut()}>
           <Text style={{ color: '#dc2626', fontWeight: 'bold' }}>Log Out</Text>
         </TouchableOpacity>
       </View>

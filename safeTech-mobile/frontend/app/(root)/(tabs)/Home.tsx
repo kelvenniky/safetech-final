@@ -128,6 +128,27 @@ const Home = () => {
     }
   };
 
+ useEffect(() => {
+    const fetchUserLocation = () => {
+      const emergencyLocation = {
+        latitude: userLat,
+        longitude: userLong,
+        address: address,
+      };
+      setUserLocation(emergencyLocation);
+      // console.log('User Location:', emergencyLocation);
+    };
+
+    // Initial fetch
+    fetchUserLocation();
+
+    // Set interval to fetch user location every 3 seconds
+    const intervalId = setInterval(fetchUserLocation, 3000);
+
+    // Clean up function to clear the interval
+    return () => clearInterval(intervalId);
+  }, [userLat, userLong, address, setUserLocation]);
+
   const userLat = location?.coords.latitude;
   const userLong = location?.coords.longitude;
 

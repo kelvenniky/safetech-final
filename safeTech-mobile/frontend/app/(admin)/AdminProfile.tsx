@@ -97,7 +97,7 @@ const AdminProfile = () => {
 
         Alert.alert("Success", "Profile saved successfully!");
          AsyncStorage.setItem("profile", JSON.stringify(profile));
-        router.replace('/(root)/(tabs)/Home');
+        router.replace('/(admin)/(tabs)/AdminHome');
       } else {
         Alert.alert("Error", response.data.message || "Failed to save request. Please try again.");
       }
@@ -143,7 +143,7 @@ const AdminProfile = () => {
           />
         </View>
         <View className="grid gap-2">
-          <Text className="font-semibold ml-4">Student ID</Text>
+          <Text className="font-semibold ml-4">Staff ID</Text>
           <TextInput
             placeholder="Enter Your School ID"
             placeholderTextColor={"gray"}

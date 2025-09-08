@@ -31,57 +31,19 @@ const Report = () => {
         <TouchableOpacity onPress={() => router.replace("/(root)/(tabs)/Home")}>
           <Ionicons name="chevron-back-outline" size={30} color="black" />
         </TouchableOpacity>
-        <Text className="ml-24 text-2xl font-semibold">Send Report</Text>
+        <Text className="ml-24 text-2xl font-semibold">News</Text>
       </View>
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View className="grid mt-14 gap-6">
-          <View className="grid gap-2">
-            <Text className="font-semibold ml-4  ">Any Casualities</Text>
-            <TextInput
-              placeholder=""
-              placeholderTextColor={"gray"}
-              className="border border-gray-400 rounded-lg px-4 py-4"
-            />
-          </View>
-          <View className="grid gap-2">
-            <Text className="font-semibold ml-4  ">Location</Text>
-            <TextInput
-              placeholder=""
-              placeholderTextColor={"gray"}
-              className="border border-gray-400 rounded-lg px-4 py-4"
-            />
-          </View>
-          <View className="grid gap-2">
-            <Text className="font-semibold ml-4  ">Additional Information</Text>
-            <TextInput
-              placeholder=""
-              placeholderTextColor={"gray"}
-              className="border border-gray-400 rounded-lg px-4 py-2 h-32"
-              numberOfLines={10}
-              multiline={true}
-            />
-          </View>
-          <View className="grid gap-2">
-            <Text className="font-semibold ml-4  ">
-              Upload Photo (Optional)
-            </Text>
-            <TouchableOpacity className="border border-gray-400 rounded-lg h-32 flex items-center justify-center">
-              <Entypo name="upload" size={24} color="gray" />
-              <Text className="font-semibold text-red-600 text-lg mt-2  ">
-                Upload photo
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </TouchableWithoutFeedback>
-
-      <View className="mt-12 flex items-center justify-center">
+    <View className="flex items-center mt-20 justify-center">
         <TouchableOpacity className=" w-full   bg-red-500   rounded-lg py-4">
-          <Text className="text-xl text-center font-semibold text-white">
-            Save
+          <Text className="text-xl text-center font-semibold text-white animate-ping">
+            Coming Soon.
           </Text>
         </TouchableOpacity>
+          <Text className="text-xl mt-10 text-center font-semibold  ">
+            Get daily News concerning the security on campus...
+          </Text>
       </View>
+      
     </SafeAreaView>
   );
 };

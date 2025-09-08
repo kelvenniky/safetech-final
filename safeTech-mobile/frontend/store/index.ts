@@ -111,3 +111,18 @@ export const usePostStore = create<PostStore>((set) => ({
   seePost: null, // Initialize the seePost status
   setSeePost: (status) => set({ seePost: status }), // Function to update the status
 }));
+
+
+interface ToggleStore {
+  isOn: boolean;
+  toggle: () => void;
+  setOn: () => void;
+  setOff: () => void;
+}
+
+export const useToggleStore = create<ToggleStore>((set) => ({
+  isOn: false, // Initial state
+  toggle: () => set((state) => ({ isOn: !state.isOn })), // Toggles the state
+  setOn: () => set({ isOn: true }), // Sets the state to "on"
+  setOff: () => set({ isOn: false }), // Sets the state to "off"
+}));

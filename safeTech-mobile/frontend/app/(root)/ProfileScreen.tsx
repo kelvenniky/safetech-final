@@ -110,7 +110,7 @@ const ProfileScreen = () => {
   return (
     <SafeAreaView className="mx-6">
       <View className="flex items-center flex-row mt-6">
-        <TouchableOpacity onPress={() => router.replace("/(root)/(tabs)/Profile")}>
+        <TouchableOpacity onPress={() => router.replace("/(root)/(tabs)/Home")}>
           <Ionicons name="chevron-back-outline" size={30} color="black" />
         </TouchableOpacity>
         <Text className="ml-24 text-2xl font-semibold">ProfileScreen</Text>

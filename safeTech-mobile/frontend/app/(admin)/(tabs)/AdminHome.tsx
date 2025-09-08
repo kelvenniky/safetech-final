@@ -1,5 +1,6 @@
 import {
   Alert,
+  FlatList,
   Image,
   Pressable,
   SafeAreaView,
@@ -21,9 +22,28 @@ import {
   MaterialIcons,
 } from "@expo/vector-icons";
 import * as Location from "expo-location";
-import WeeklyCalender from "../../../components/WeeklyCalendar";
+// import WeeklyCalender from "../../../components/WeeklyCalendar";
 import { Link, router } from "expo-router";
 import { useLocationStore } from "@/store";
+import API_BASE_URL from "@/common/ApiUrl";
+import User from "@/components/AdminUser";
+
+
+interface UserDataResponse {
+  data: UserData;
+}
+
+interface User {
+  _id: string;
+  name: string;
+  email: string;
+}
+
+interface UserData {
+  name: string;
+  email: string;
+  _id: string;
+}
 
 const AdminHome = () => {
   const [location, setLocation] = useState<Location.LocationObject | null>(
@@ -31,12 +51,16 @@ const AdminHome = () => {
   );
   const [address, setAddress] = useState("");
   const [getEmerg, setGetEmerg] = useState([]);
-  const [userData, setUserData] = useState(null);
   const [isOnline, setIsOnline] = useState(false);
   const { setUserLocation } = useLocationStore();
   const [newEmergency, setNewEmergency] = useState(false);
   const [newEmerg, setNewEmerg] = useState("none");
   const [showAddress, setShowAddress] = useState(false);
+  const [users, setUsers] = useState<User[]>([]);
+  const [userData, setUserData] = useState<UserData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(false); // Loading state
+const [count, setCount] = useState('')
 
   useEffect(() => {
     const getPermissions = async () => {
@@ -253,6 +277,64 @@ const formattedDate = today.toLocaleDateString('default', {
 });
 
 
+const fetchUsers = async () => {
+    const userId = await AsyncStorage.getItem("userId");
+
+    try {
+      if (!userId) {
+        console.log('errroooeeeerrrr')
+        return; 
+      }
+      setLoading(true); 
+
+      const response = await axios.get<UsersResponse>(
+        `${API_BASE_URL}/get-users`
+      );
+      setUsers(response.data);
+    } catch (error: any) {
+      console.error("Error fetching users:", error);
+      setError("Failed to load users.");
+    }finally{
+      setLoading(false); 
+
+    }
+  };
+
+
+
+  useEffect(() => {
+      fetchUsers();
+    fetchUnreadCount()
+  },[] );
+
+
+
+
+  const fetchUnreadCount = async () => {
+  const token = await AsyncStorage.getItem("token");
+    const userId = await AsyncStorage.getItem("userId");
+
+
+  try {
+    const response = await axios.get(`http://172.20.10.4:5001/countUnreadMessages/${userId}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (response.data.status === "ok") {
+      // console.log("Unread count:", response.data.data);
+      setCount(response.data.data?.unreadCount)
+      return response.data.data; // Return the unread count data
+    } else {
+      console.error("Error fetching unread count:", response.data.data);
+    }
+  } catch (error) {
+    console.error("Error fetching unread count:", error);
+  }
+};
+
+
 
   return (
     <SafeAreaView className="h-full bg-white flex ">
@@ -385,18 +467,25 @@ const formattedDate = today.toLocaleDateString('default', {
 
           <View className=" mt-16">
             <View className="flex flex-row items-center justify-center gap-6">
-              <TouchableOpacity
-                onPress={() => router.replace("/")}
-                className="border w-1/2 border-red-600 bg-red-50 flex justify-center items-center rounded-xl  gap-2 px-4 py-6"
-              >
-                <MaterialIcons
-                  name="phone-callback"
-                  size={35}
-                  color="#ef4444"
-                />
-                <Text className="text-lg font-semibold">Call Logs</Text>
-              </TouchableOpacity>
-            </View>
+              {
+            !loading ? (
+            <FlatList
+            data={users}
+            renderItem={({ item }) => <User item={item} />}
+            keyExtractor={(item) => item._id}
+            className=""
+          />
+           ):(
+            <TouchableOpacity className="border border-[#DEDEDE] flex w-1/2 justify-center items-center rounded-xl gap-2 p-4">
+            <MaterialIcons name="wechat" size={38} color="#A1A5A8" />
+            <Text className="text-lg font-semibold">Report Issue</Text>
+                        
+
+          </TouchableOpacity>
+        
+           )
+          }
+          </View>
 
             <View className="flex flex-row mt-6 items-center justify-center gap-6">
               <TouchableOpacity

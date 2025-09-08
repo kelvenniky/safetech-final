@@ -263,7 +263,7 @@ const liveEmergencies = allEmergencies.filter((emerg) => {
           {liveEmergencies.length > 0 ? (
             liveEmergencies.slice(0, 3).map((emerg) => (
               <Link
-                to={`/emergency/${emerg._id}`}
+                // to={`/emergency/${emerg._id}`}
                 key={emerg._id}
               >
                 <div className="gap-2 border mt-10 px-4 py-2 rounded-lg border-red-400 animate-bounce"

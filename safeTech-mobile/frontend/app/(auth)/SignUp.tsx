@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
   Alert,
+  ScrollView,
 } from "react-native";
 import React, { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -52,7 +53,8 @@ const SignUp = () => {
 
   return (
     <SafeAreaView className="flex bg-white h-full">
-       <TouchableOpacity className="mt-4 mx-7" onPress={() => router.replace("/(auth)/Login")}>
+ <ScrollView>
+        <TouchableOpacity className="mt-4 mx-7" onPress={() => router.replace("/(auth)/Login")}>
           <Ionicons name="chevron-back" size={24} color="grey" />
         </TouchableOpacity>
          <View className="flex items-center mt-24 justify-center">
@@ -142,6 +144,7 @@ const SignUp = () => {
           </View>
         </View>
       </View>
+ </ScrollView>
     </SafeAreaView>
   );
 };

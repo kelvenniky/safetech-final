@@ -42,7 +42,7 @@ export const SocketContextProvider: React.FC<SocketContextProviderProps> = ({
     setLoggedIn(!!trimmedToken);
 
     if (!trimmedToken) {
-      console.error("Token is undefined or null");
+      // console.error("Token is undefined or null");
       setLoading(false);
       return;
     }

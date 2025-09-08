@@ -487,6 +487,62 @@ const UserMap = () => {
             </TouchableOpacity>
         </View>
         )}
+         {emergencyRequestDetails && emergencyStatus === "completed" && (
+          <View className='mx-4'>
+             <View className='flex items-center'>
+              <Image source={require("../../assets/images/looo.png")  }
+              resizeMode="contain" 
+              className="relative w-20 h-20 rounded-full "
+
+           />
+              </View>
+          <View className='border-gray-200 pb-2 border-b'>
+            <Text className='font-bold text-center text-2xl animate-pulse'>Security is Here.. </Text>
+            
+           
+          </View>
+          <View className='flex-row mt-6 items-center justify-between'>
+            <View className='grid items-center gap-2'>
+            <Pressable className="bg-slate-100 rounded-full ">
+              <Image source={require("../../assets/icons/sec.png")  }
+            resizeMode="contain" 
+            className="relative w-14 h-14 rounded-full "
+
+         />
+         
+              </Pressable>
+              <Text className='text-gray-600 font-semibold'>{closestMedicInfo?.name}</Text>
+            </View>
+            <View className='grid items-center gap-2'>
+              <Link href={{
+                pathname: "/(root)/Chatroom",
+                params: { name: closestMedicInfo?.name, receiverId: closestMedicInfo?._id },
+              }} asChild className="bg-slate-100 rounded-full p-4">
+                <Ionicons name="chatbubble-ellipses" size={25} color="red" />
+              </Link>
+              <Text className='text-gray-600 font-semibold'>Chat</Text>
+            </View>
+            <View className='grid items-center gap-2'>
+              <Pressable className="bg-slate-100 rounded-full p-4">
+                <MaterialIcons name="call" size={25} color="red" />
+              </Pressable>
+              <Text className='text-gray-600 font-semibold'>Call</Text>
+            </View>
+          </View>
+          <View className='border-t border-gray-200 pt-4 mt-8 flex flex-row items-center gap-2 '>
+          <Ionicons name="location-sharp" size={24} color="red" />
+          <Text className='text-lg text-gray-500'>{userAddress}</Text>
+          </View>
+          <TouchableOpacity
+                        onPress={handleCompleted}
+                        className="w-full mt-3 mx-auto bg-red-600 rounded-full flex items-center shadow py-4"
+                      >
+                        <Text className="text-white text-lg font-semibold">
+                         Done
+                        </Text>
+            </TouchableOpacity>
+        </View>
+        )}
 
      
 
